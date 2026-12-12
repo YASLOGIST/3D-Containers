@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://containers.yaslogist.com/sitemap.xml
