@@ -13,10 +13,10 @@ test('all Vercel responses carry conservative transport and browser security hea
   assert.equal(policy.get('referrer-policy'), 'strict-origin-when-cross-origin');
 });
 
-test('do not apply unreviewed CSP or cross-origin restrictions that break 3D rendering', () => {
-  assert.equal(policy.has('content-security-policy'), false);
+test('reviewed browser restrictions preserve rendering and worker compatibility', () => {
+  assert.equal(policy.get('content-security-policy'), "object-src 'none'; base-uri 'self'; frame-ancestors 'self'");
   assert.equal(policy.has('cross-origin-opener-policy'), false);
-  assert.equal(policy.has('permissions-policy'), false);
+  assert.equal(policy.get('permissions-policy'), 'camera=(), microphone=(), geolocation=(), payment=()');
   assert.equal(config.rewrites, undefined);
   assert.equal(config.redirects, undefined);
 });
